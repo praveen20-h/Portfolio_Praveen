@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Praveenn Choudhary — Student Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Praveenn Choudhary — projects, skills, resume and contact."
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent: #6ee7b7;
+        --glass: rgba(255, 255, 255, 0.04);
+        --radius: 14px;
+        --maxw: 1100px;
+        --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: #e6eef8;
+        background: linear-gradient(180deg, #071024 0%, #071a2a 60%);
+        -webkit-font-smoothing: antialiased;
+        padding: 28px;
+        display: flex;
+        justify-content: center;
+      }
+      .wrap {
+        width: 100%;
+        max-width: var(--maxw);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #60a5fa);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #04232b;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      nav {
+        display: flex;
+        gap: 12px;
+      }
+      a.btn {
+        background: var(--glass);
+        padding: 8px 12px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 20px;
+      }
+
+      /* Left column */
+      .panel {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        padding: 20px;
+        border-radius: var(--radius);
+        box-shadow: 0 6px 30px rgba(2, 6, 23, 0.5);
+      }
+      .hero {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .hero .name {
+        font-size: 28px;
+        margin: 0;
+      }
+      .tag {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .about {
+        margin-top: 12px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      /* Projects grid */
+      .projects {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .proj {
+        display: flex;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 12px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.01),
+          rgba(255, 255, 255, 0.02)
+        );
+        align-items: center;
+      }
+      .proj img {
+        width: 88px;
+        height: 64px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+      .proj h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .proj p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Skills */
+      .skills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .skill {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 8px 10px;
+        border-radius: 8px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      /* Right column */
+      .sidebar {
+        position: sticky;
+        top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card {
+        padding: 16px;
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .resume a {
+        display: inline-block;
+        margin-top: 12px;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--accent), #60a5fa);
+        color: #04232b;
+      }
+
+      /* Contact form */
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      input,
+      textarea {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 10px;
+        color: inherit;
+        border-radius: 8px;
+      }
+      button[type="submit"] {
+        margin-top: 6px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 0;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      footer {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 920px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: relative;
+          top: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="avatar">PC</div>
+          <div>
+            <h1>Praveenn Choudhary</h1>
+            <div style="color: var(--muted); font-size: 13px">
+              Student • Aspiring Software Engineer • ML & Web Developer
+            </div>
+          </div>
+        </div>
+        <nav>
+          <a class="btn" href="#projects">Projects</a>
+          <a class="btn" href="#resume">Resume</a>
+          <a class="btn" href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <!-- LEFT COLUMN -->
+        <section class="panel">
+          <div class="hero">
+            <div>
+              <h2 class="name">Hi — I’m <span class="tag">Praveen</span></h2>
+              <p class="about">
+                I’m a computer science student passionate about building clean
+                web apps and experimenting with machine learning. I enjoy
+                turning complex problems into simple, beautiful interfaces and
+                learning new technologies along the way.
+              </p>
+              <div style="margin-top: 12px">
+                <a class="btn" href="#projects">See my work</a>
+              </div>
+            </div>
+          </div>
+
+          <section id="projects" style="margin-top: 20px">
+            <h3 style="margin: 0 0 8px 0">Selected Projects</h3>
+            <div class="projects">
+              <article class="proj">
+                <img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                  alt="project thumbnail"
+                />
+                <div>
+                  <h3>Smart Notes — React + Firebase</h3>
+                  <p>
+                    Note-taking web app with realtime sync, full-text search and
+                    rich editor.
+                  </p>
+                </div>
+              </article>
+
+              <article class="proj">
+                <img
+                  src="https://images.unsplash.com/photo-1559526324-593bc073d938?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                  alt="project thumbnail"
+                />
+                <div>
+                  <h3>Image Classifier — PyTorch</h3>
+                  <p>
+                    Fine-tuned CNN for plant-disease detection with data
+                    augmentation.
+                  </p>
+                </div>
+              </article>
+
+              <article class="proj">
+                <img
+                  src="https://images.unsplash.com/photo-1526378720135-5c4e6d4a6b66?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                  alt="project thumbnail"
+                />
+                <div>
+                  <h3>Portfolio Generator — Node.js</h3>
+                  <p>
+                    CLI to scaffold personal portfolios from markdown and deploy
+                    to GitHub Pages.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section style="margin-top: 18px">
+            <h3 style="margin-bottom: 8px">Skills</h3>
+            <div class="skills">
+              <span class="skill">JavaScript</span>
+              <span class="skill">React</span>
+              <span class="skill">Python</span>
+              <span class="skill">PyTorch</span>
+              <span class="skill">HTML & CSS</span>
+              <span class="skill">SQL</span>
+              <span class="skill">Git</span>
+            </div>
+          </section>
+
+          <section style="margin-top: 18px">
+            <h3 style="margin-bottom: 8px">Education</h3>
+            <div style="color: var(--muted)">
+              B.Sc / B.Tech (Computer Science) —
+              <strong>University Name</strong> • Expected 2026
+            </div>
+          </section>
+
+          <footer>
+            <div>
+              Made with ?? by Praveen • Last updated:
+              <span id="lastUpdated">Nov 28, 2025</span>
+            </div>
+          </footer>
+        </section>
+
+        <!-- RIGHT COLUMN -->
+        <aside class="sidebar">
+          <div class="card resume" id="resume">
+            <h4 style="margin: 0">Resume</h4>
+            <div class="meta" style="margin-top: 8px">
+              <div style="color: var(--muted); font-size: 13px">
+                Open for internships
+              </div>
+              <div style="font-weight: 700">GPA: 8.6</div>
+            </div>
+            <a href="#" download>Download PDF</a>
+          </div>
+
+          <div class="card contact" id="contact">
+            <h4 style="margin: 0">Contact</h4>
+            <div style="color: var(--muted); font-size: 13px; margin-top: 6px">
+              Prefer email — I reply within a few days.
+            </div>
+            <form onsubmit="handleSubmit(event)">
+              <input type="text" id="name" placeholder="Your name" required />
+              <input
+                type="email"
+                id="email"
+                placeholder="Your email"
+                required
+              />
+              <textarea
+                id="message"
+                rows="4"
+                placeholder="Message"
+                required
+              ></textarea>
+              <button
+                type="submit"
+                style="
+                  background: linear-gradient(90deg, var(--accent), #60a5fa);
+                  border: 0;
+                "
+              >
+                Send message
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h4 style="margin: 0">Connect</h4>
+            <div style="display: flex; gap: 8px; margin-top: 8px">
+              <a class="btn" href="#">LinkedIn</a>
+              <a class="btn" href="#">GitHub</a>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script>
+      // Simple contact handler — will open the user's email client. Replace with your backend when ready.
+      function handleSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+        const subject = encodeURIComponent("Portfolio contact from " + name);
+        const body = encodeURIComponent(
+          "Name: " + name + "\nEmail: " + email + "\n\n" + message
+        );
+        window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+      }
+
+      // Autofill lastUpdated date if needed
+      (function () {
+        const el = document.getElementById("lastUpdated");
+        if (el)
+          el.textContent = new Date().toLocaleDateString("en-GB", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          });
+      })();
+    </script>
+  </body>
+</html>
